@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to 2027 🎆</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at center, #18234b, #050510 75%);
+    color: white;
+    text-align: center;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.subtitle {
+    color: #ffd700;
+    font-size: 20px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 100px);
+    font-weight: 900;
+    background: linear-gradient(
+        90deg, #fff, #ffd700, #ff8c00, #fff
+    );
+    background-size: 300%;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position: 300%; }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px gold; }
+    to { text-shadow: 0 0 30px orange, 0 0 50px gold; }
+}
+
+#countdown {
+    display: flex;
+    gap: 15px;
+    margin: 35px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.time-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,215,0,0.5);
+    border-radius: 15px;
+    padding: 20px 15px;
+    min-width: 90px;
+    box-shadow: 0 0 20px rgba(255,215,0,0.15);
+    backdrop-filter: blur(10px);
+}
+
+.time-box span {
+    display: block;
+    font-size: 40px;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.time-box small {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.message {
+    font-size: 18px;
+    color: #eee;
+    margin-top: 10px;
+}
+
+#welcome {
+    display: none;
+    animation: appear 2s ease forwards;
+}
+
+#welcome h2 {
+    font-size: clamp(45px, 9vw, 100px);
+    color: #ffd700;
+    text-shadow: 0 0 20px gold, 0 0 50px orange;
+    animation: glow 1s infinite alternate;
+}
+
+#welcome p {
+    font-size: clamp(17px, 3vw, 26px);
+    margin-top: 20px;
+    letter-spacing: 3px;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.footer {
+    position: absolute;
+    bottom: 25px;
+    font-size: 12px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+button {
+    background: linear-gradient(45deg, #ffd700, #ff8c00);
+    color: #111;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+@media(max-width: 500px) {
+    .time-box {
+        min-width: 70px;
+        padding: 12px 8px;
+    }
+    .time-box span {
+        font-size: 28px;
+    }
+    .subtitle {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+    #musicBtn {
+    position: fixed;
+    z-index: 10;
+    top: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    border: 1px solid gold;
+    border-radius: 30px;
+    background: rgba(255, 215, 0, 0.15);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+}
+}
+
+.newyear-design {
+    text-align: center;
+    animation: entrance 2s ease-out;
+}
+
+.happy {
+    font-size: clamp(45px, 9vw, 95px);
+    font-weight: 900;
+    letter-spacing: 12px;
+    color: #fff5c2;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 25px gold,
+        0 0 50px orange;
+}
+
+.newyear {
+    font-size: clamp(40px, 8vw, 85px);
+    font-weight: 900;
+    letter-spacing: 5px;
+    background: linear-gradient(
+        180deg,
+        #ffffff,
+        #ffe66d,
+        #ffae00,
+        #b76b00
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px gold);
+}
+
+.year {
+    font-size: clamp(90px, 18vw, 190px);
+    font-weight: 1000;
+    line-height: 1.1;
+    background: linear-gradient(
+        180deg,
+        #fff9c4 0%,
+        #ffd700 35%,
+        #ff9900 70%,
+        #fff0a0 100%
+    );
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 20px #ffb700);
+    animation: yearGlow 2s infinite alternate;
+}
+
+.sparkle {
+    font-size: 30px;
+    color: gold;
+    margin: 15px;
+    animation: sparkle 1.5s infinite alternate;
+}
+
+.wish {
+    color: #ffe58a;
+    font-size: clamp(14px, 3vw, 23px);
+    letter-spacing: 3px;
+    margin-top: 20px;
+}
+
+.greeting {
+    color: white;
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+@keyframes yearGlow {
+    from {
+        filter: drop-shadow(0 0 10px gold);
+        transform: scale(1);
+    }
+    to {
+        filter: drop-shadow(0 0 35px orange);
+        transform: scale(1.04);
+    }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: .4;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="Auld Lang Syne.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">
+    🎵 PLAY MUSIC
+</button>
+
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<div class="newyear-design">
+    <div class="sparkle">✦ ✨ ✦</div>
+
+    <h2 class="happy">HAPPY</h2>
+    <h2 class="newyear">NEW YEAR</h2>
+
+
+    <div class="sparkle">🎆 ✨ 🎇</div>
+</div>
+    <div id="counting">
+        <div class="subtitle">✨ THE COUNTDOWN BEGINS ✨</div>
+
+        <h1>2027</h1>
+
+        <div class="message">
+        </div>
+
+        <div id="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <div class="message">
+            🎉 A NEW YEAR, A NEW HOPE, A NEW JOURNEY! 🎉
+        </div>
+    </div>
+
+    <div id="welcome">
+        <div class="subtitle">🎉 HAPPY NEW YEAR 🎉</div>
+        <h2>WELCOME<br>TO 2027!</h2>
+        <p>✨ 365 DAYS OF NEW OPPORTUNITIES ✨</p>
+        <p>May your year be filled with love, joy and success!</p>
+    </div>
+
+    <div class="footer">
+        MADE WITH ❤️ | HAPPY NEW YEAR 2027
+    </div>
+
+</div>
+
+<script>
+
+// COUNTDOWN (Philippine Time)
+const targetDate = new Date("2027-01-01T00:00:00+08:00").getTime();
+
+const countdown = setInterval(() => {
+
+    const now = Date.now();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        clearInterval(countdown);
+
+        document.getElementById("counting").style.display = "none";
+        document.getElementById("welcome").style.display = "block";
+
+        // Massive fireworks celebration
+        for (let i = 0; i < 15; i++) {
+            setTimeout(() => launchFirework(), i * 250);
+        }
+
+        return;
+    }
+
+    document.getElementById("days").textContent =
+        Math.floor(distance / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").textContent =
+        Math.floor((distance / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").textContent =
+        Math.floor((distance / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").textContent =
+        Math.floor((distance / 1000) % 60);
+
+}, 1000);
+
+// FIREWORKS ANIMATION
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let W, H;
+let particles = [];
+let rockets = [];
+
+function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+class Particle {
+    constructor(x, y, color, angle, speed) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.speed = speed;
+        this.angle = angle;
+        this.alpha = 1;
+        this.friction = 0.97;
+        this.gravity = 0.055;
+        this.size = Math.random() * 2.5 + 1;
+    }
+
+    update() {
+        this.speed *= this.friction;
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed + this.gravity;
+        this.alpha -= 0.009;
+    }
+
+    draw() {
+        ctx.globalAlpha = Math.max(0, this.alpha);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = this.color;
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
+    }
+}
+
+function explode(x, y) {
+
+    const colors = [
+        "#ff0000",
+        "#ffd700",
+        "#00ffff",
+        "#ff00ff",
+        "#ffffff",
+        "#00ff66",
+        "#ff6600"
+    ];
+
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    for (let i = 0; i < 100; i++) {
+        const angle = Math.PI * 2 * i / 100;
+        const speed = Math.random() * 5 + 2;
+
+        particles.push(
+            new Particle(x, y, color, angle, speed)
+        );
+    }
+}
+
+function launchFirework() {
+    const x = Math.random() * W;
+    const y = Math.random() * H * 0.55 + 40;
+
+    explode(x, y);
+}
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    ctx.fillStyle = "rgba(5, 5, 16, 0.18)";
+    ctx.fillRect(0, 0, W, H);
+
+    if (Math.random() < 0.035) {
+        launchFirework();
+    }
+
+    particles.forEach((p, i) => {
+        p.update();
+        p.draw();
+
+        if (p.alpha <= 0) {
+            particles.splice(i, 1);
+        }
+    });
+}
+
+animate();
+// BACKGROUND MUSIC CONTROL
+
+const music = document.getElementById("bgMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+music.volume = 0.5;
+
+function toggleMusic() {
+
+    if (music.paused) {
+        music.play().then(() => {
+            musicBtn.innerHTML = "🔊 MUSIC ON";
+        }).catch(error => {
+            console.log("Unable to play music:", error);
+        });
+
+    } else {
+        music.pause();
+        musicBtn.innerHTML = "🎵 PLAY MUSIC";
+    }
+}
+
+
+</script>
+
+</body>
+</html>
